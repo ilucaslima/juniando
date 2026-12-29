@@ -4,12 +4,12 @@ Comunidade para devs em começo de carreira.
 
 ## Situação
 
-O projeto está no começo: as telas estão sendo desenhadas, `frontend/` tem só a base do Next.js e **ainda não há código** em `backend/`. É um bom momento para participar desde a base.
+O projeto está no começo: as telas estão sendo desenhadas, `frontend/` tem só a base do Next.js e `backend/` tem só a base da API. É um bom momento para participar desde a base.
 
 ## Stack
 
 - Front: Next.js
-- API: Express.js
+- API: Express.js com Bun
 - Banco: PostgreSQL com Prisma
 
 ## Estrutura
@@ -30,9 +30,30 @@ npm run dev
 
 Abra http://localhost:3000.
 
-A variável `NEXT_PUBLIC_API_URL`, em `.env.local`, define a URL da API. A API ainda não existe, e o front-end abre sem ela.
+A variável `NEXT_PUBLIC_API_URL`, em `.env.local`, define a URL da API. O front-end abre sem ela.
 
 Antes de abrir um PR, rode `npm run lint` e `npm run build`.
+
+## Como rodar a API
+
+Você precisa do [Bun](https://bun.sh/docs/installation) 1.5.0 e do Docker com o Docker Compose.
+
+```bash
+cd backend
+bun install
+cp .env.example .env
+docker compose up -d --wait
+bun run db:migrate
+bun run dev
+```
+
+Abra http://localhost:3001/health. A resposta deve ser `{"status":"ok"}`.
+
+- Para mudar o banco, edite `prisma/schema.prisma` e rode `bun run db:migrate` e `bun run db:generate`.
+- Para validar os dados de uma requisição, use `validate(schema, dados)`, de `src/validate.ts`, com um schema do Zod.
+- Para responder com erro, lance um `HttpError`, de `src/errors.ts`. Todo erro segue o formato `{ "error": { "code", "message", "details" } }`; `details` só aparece quando há campos inválidos.
+
+Antes de abrir um PR, rode `bun run lint` e `bun run typecheck`.
 
 ## Telas
 
