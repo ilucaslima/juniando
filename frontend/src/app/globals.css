@@ -12,6 +12,8 @@
   --color-accent: #9aa4ff;
   --color-badge: #2e2a4c;
   --color-highlight: #f5a845;
+  --color-raised: #252a33;
+  --color-danger: #ffb4ab;
 }
 
 @theme inline {
